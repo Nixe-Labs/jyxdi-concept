@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import FadeIn from "@/components/home/FadeIn";
 import InviteCard from "@/components/lux/InviteCard";
 import { getLenis } from "@/components/chrome/SmoothScroll";
-import Calendar, { longDate } from "./inquiry/Calendar";
+import Calendar, { isOpen, longDate } from "./inquiry/Calendar";
 
 const EVENTS = ["Wedding", "Reception", "Haldi", "Mehndi", "Sangeet", "Engagement", "Corporate event", "Gala or fundraiser", "Other"]; // as many as the visitor wants painted
 const SERVICES = ["Hybrid Live Painting", "Fully Live Painting", "Turmeric Magic Art"];
@@ -51,7 +51,7 @@ const clock = (t: string) => { const [h, m] = t.split(":").map(Number); return `
 
 /** Words written onto the card: each new letter arrives in gold and dries to ink. A chosen answer (`write`) is
     written out from left to right; typed words ink each letter as it comes. */
-function Ink({ text, write = false }: { text: string; write?: boolean }) {
+export function Ink({ text, write = false }: { text: string; write?: boolean }) {
   return <span className="fm-ink">{[...text].map((ch, i) => <span key={i + ch} style={write ? { animationDelay: `${i * 24}ms` } : undefined}>{ch}</span>)}</span>;
 }
 const Blank = ({ w }: { w: number }) => <span className="fm-blank" style={{ "--w": w } as React.CSSProperties} />;
@@ -112,6 +112,9 @@ export default function Inquiry() {
     timer.current = window.setTimeout(land, 280);
   };
   useEffect(() => land, []); // a move cut short (the page left mid-way) still lands
+
+  // arriving from the availability page with a day chosen (?date=yyyy-mm-dd): it's already written on the card
+  useEffect(() => { const d = new URLSearchParams(location.search).get("date"); if (d && isOpen(d)) setDate(d); }, []);
 
   // a new step: bring it into view and focus its heading. Where the card sits above the steps (phones, tablets), each
   // step opens on the card with the last step's answers written in; the short thank-you shows the sealed card whole.

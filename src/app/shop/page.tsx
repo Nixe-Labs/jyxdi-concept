@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import "../styles/shop.css";
 import "../styles/lives.css";
+import "../styles/calendar.css";
 import ShopClient, { MangaAdd } from "@/components/shop/ShopClient";
+import { CalendarObject, CalAdd } from "@/components/pages/CalendarScene";
 import Frame from "@/components/lux/Frame";
 import FadeIn from "@/components/home/FadeIn";
 import Lives from "@/components/home/Lives";
@@ -54,6 +56,18 @@ export default function ShopPage() {
             </figure>
           </header>
         </ShopClient>
+
+        <section className="section sx-manga cl-shop" data-mood="black" aria-labelledby="sx-cal-title">
+          <div className="sx-manga__in">
+            <FadeIn className="cl-shop__media" y={50}><CalendarObject still /></FadeIn>
+            <FadeIn stagger={0.1} y={30}>
+              <p className="c-kicker">New for 2027</p>
+              <h2 id="sx-cal-title" className="c-h2">Eternal Light, <em>2027</em></h2>
+              <p className="lede">Jyxdi&apos;s wall calendar: twelve of her paintings, one for every month, each a removable 8 × 10″ fine art print to frame and keep.</p>
+              <div className="sx-manga__buy"><CalAdd /><Link href="/calendar/" className="c-link">About the calendar →</Link></div>
+            </FadeIn>
+          </div>
+        </section>
 
         <section className="section sx-manga" data-mood="black" aria-labelledby="sx-manga-title">
           <div className="sx-manga__in">

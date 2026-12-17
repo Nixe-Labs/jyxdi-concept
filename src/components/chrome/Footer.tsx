@@ -22,6 +22,7 @@ export default function Footer() {
             <li><Link href="/shop/">All works</Link></li>
             <li><Link href="/shop/?c=Goddess">Goddesses</Link></li>
             <li><Link href="/shop/?c=Cosmos">Cosmos</Link></li>
+            <li><Link href="/calendar/">2027 calendar</Link></li>
             <li><Link href="/spirit-gates/">Spirit Gates manga</Link></li>
           </ul>
         </div>

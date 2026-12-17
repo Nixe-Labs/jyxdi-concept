@@ -1,8 +1,10 @@
 "use client";
 /* The event date, picked on an inline month calendar (the WAI-ARIA grid pattern): arrows move a day or a week,
    PageUp/PageDown a month (with Shift, a year), Home/End go to the start or end of the week, Enter or Space picks.
-   Days before today can't be picked, nor anything after 2029. Dates are the visitor's local "yyyy-mm-dd". */
+   Days before today can't be picked, nor anything after 2029, nor a day she's booked (lib/booked.ts, crossed out).
+   Dates are the visitor's local "yyyy-mm-dd". */
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { BOOKED } from "@/lib/booked";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -18,6 +20,9 @@ export const longDate = (s: string) => { const d = parse(s); return `${DAYS[d.ge
 const todayIso = () => iso(new Date());
 const LAST = "2029-12-31"; // Akka takes bookings up to the end of 2029
 const still = () => () => {};
+
+/** A day that can still be asked for: a real date, from today to the end of 2029, and not booked (for a date from a link). */
+export const isOpen = (k: string) => iso(parse(k)) === k && k >= todayIso() && k <= LAST && !BOOKED.includes(k);
 
 export default function Calendar({ id, value, onPick, describedBy }: { id: string; value: string; onPick: (day: string) => void; describedBy?: string }) {
   const today = useSyncExternalStore(still, todayIso, () => ""); // the server doesn't know the visitor's today: the grid draws once it does
@@ -38,7 +43,7 @@ export default function Calendar({ id, value, onPick, describedBy }: { id: strin
   const move = (d: Date, byKeys = false) => { const k = iso(d); if (k < first || k > LAST || k === at) return; keyed.current = byKeys; setCursor(k); };
   const pick = (k: string) => { setCursor(k); onPick(k); };
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (at >= today) pick(at); return; }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (at >= today && !BOOKED.includes(at)) pick(at); return; }
     const to: Record<string, () => Date> = {
       ArrowLeft: () => addDays(c, -1), ArrowRight: () => addDays(c, 1), ArrowUp: () => addDays(c, -7), ArrowDown: () => addDays(c, 7),
       PageUp: () => addMonths(c, e.shiftKey ? -12 : -1), PageDown: () => addMonths(c, e.shiftKey ? 12 : 1),
@@ -67,11 +72,11 @@ export default function Calendar({ id, value, onPick, describedBy }: { id: strin
               {Array.from({ length: 7 }, (_, i) => {
                 const n = w * 7 + i - lead + 1;
                 if (n < 1 || n > len) return <td key={i} />;
-                const k = `${y}-${pad(m + 1)}-${pad(n)}`, past = k < today;
+                const k = `${y}-${pad(m + 1)}-${pad(n)}`, past = k < today, booked = !past && BOOKED.includes(k);
                 return (
-                  <td key={i} className="fm-day" data-day={k} tabIndex={k === at ? 0 : -1} aria-label={longDate(k)}
-                    aria-selected={k === value || undefined} aria-disabled={past || undefined} aria-current={k === today ? "date" : undefined}
-                    onClick={past ? undefined : () => pick(k)}>
+                  <td key={i} className={booked ? "fm-day is-booked" : "fm-day"} data-day={k} tabIndex={k === at ? 0 : -1} aria-label={booked ? `${longDate(k)}, booked` : longDate(k)}
+                    aria-selected={k === value || undefined} aria-disabled={past || booked || undefined} aria-current={k === today ? "date" : undefined}
+                    onClick={past || booked ? undefined : () => pick(k)}>
                     <span>{n}</span>
                   </td>
                 );
@@ -80,6 +85,7 @@ export default function Calendar({ id, value, onPick, describedBy }: { id: strin
           ))}
         </tbody>
       </table>
+      {BOOKED.length > 0 && <p className="fm-cal__key" aria-hidden><i>9</i>Booked</p>}
     </div>
   );
 }

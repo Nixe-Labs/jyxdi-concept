@@ -59,7 +59,7 @@ export default function Nav() {
           <button ref={burger} className="burger" aria-expanded={menu} aria-controls="menu" aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)}><span /><span /></button>
         </div>
       </header>
-      <div className={`menu ${menu ? "is-open" : ""}`} id="menu" aria-hidden={!menu}>
+      <div className={`menu ${menu ? "is-open" : ""}`} id="menu" aria-hidden={!menu} data-lenis-prevent>
         <nav className="menu__links" aria-label="Mobile">
           <Link href="/" tabIndex={menu ? 0 : -1} onClick={close}><em>01</em>Home<small>Start here</small></Link>
           {LINKS.map((l, i) => <Link key={l.href} href={l.href} tabIndex={menu ? 0 : -1} onClick={close} aria-current={active(l.href) ? "page" : undefined}><em>{String(i + 2).padStart(2, "0")}</em>{l.label}<small>{l.desc}</small></Link>)}

@@ -189,7 +189,7 @@ button { cursor: pointer; }
 @media (max-width: 1024px) { .nav__links { display: none; } .burger { display: inline-block; } }
 @media (max-width: 899px) { .nav__logo { width: 48px; height: 42px; } .bag__label { display: none; } .bag { padding: 0 10px; } }
 
-.menu { position: fixed; inset: 0; z-index: 65; background-color: var(--color-paper); background-image: var(--paper-tex), var(--fibre-tex); display: flex; flex-direction: column; justify-content: center; gap: 30px; padding: calc(var(--nav-h) + 30px) var(--gutter) 40px; clip-path: inset(0 0 100% 0); transition: clip-path .8s var(--ease-io), visibility 0s .8s; visibility: hidden; }
+.menu { position: fixed; inset: 0; z-index: 65; background-color: var(--color-paper); background-image: var(--paper-tex), var(--fibre-tex); display: flex; flex-direction: column; justify-content: safe center; overflow-y: auto; gap: 30px; padding: calc(var(--nav-h) + 30px) var(--gutter) 40px; clip-path: inset(0 0 100% 0); transition: clip-path .8s var(--ease-io), visibility 0s .8s; visibility: hidden; }
 .menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .8s var(--ease-io); }
 .menu__links { display: grid; gap: 4px; }
 .menu__links a { font-family: var(--font-serif); font-size: clamp(40px, 11vw, 66px); line-height: 1.08; display: flex; align-items: baseline; gap: 14px; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .7s var(--ease); }

@@ -50,7 +50,7 @@ export default function CartDrawer() {
             <div className="cline" key={l.variantId}>
               <img src={l.image} alt="" loading="lazy" />
               <div>
-                <Link href={l.slug === "spirit-gates-vol-1" ? "/spirit-gates/" : `/shop/${l.slug}/`} className="cline__title block" onClick={() => setOpen(false)}>{l.title}</Link>
+                <Link href={l.slug === "spirit-gates-vol-1" ? "/spirit-gates/" : l.slug === "eternal-light-2027" ? "/calendar/" : `/shop/${l.slug}/`} className="cline__title block" onClick={() => setOpen(false)}>{l.title}</Link>
                 <div className="cline__opt">{l.option}</div>
                 <div className="qty" aria-label="Quantity">
                   <button onClick={() => setQty(l.variantId, l.qty - 1)} aria-label="Decrease quantity">−</button>

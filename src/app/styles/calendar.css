@@ -1,0 +1,133 @@
+/* ══════════════════════════════════════════════════════════════
+   CALENDAR · ETERNAL LIGHT 2027 (prefix cl-)
+   cream: the words beside the wall calendar, whose months turn over the spiral as you scroll (CalendarScene.tsx),
+   ending on December's print in a gold frame → burgundy: her note → cream: the year at a glance and the way to buy.
+   The calendar itself (.cl-cal) also rests on its cover on the homepage and in the shop.
+   ══════════════════════════════════════════════════════════════ */
+
+/* the opening starts under the floating nav, like the manga's */
+.cl > :first-child { margin-top: -74px; }
+@media (max-width: 899px) { .cl > :first-child { margin-top: -66px; } }
+
+/* ── the calendar: --w is its width, everything on it is measured from that ── */
+.cl-cal { --w: 360px; --paper: color-mix(in srgb, var(--p-cream) 50%, white); position: relative; width: var(--w); aspect-ratio: 1 / 1.66; color: var(--p-ink); }
+.cl-cal__stack { position: absolute; inset: 0; perspective: calc(var(--w) * 4.5); perspective-origin: 50% 10%; }
+.cl-base, .cl-leaf { position: absolute; inset: 0; }
+.cl-leaf { transform-origin: 50% 0; transform-style: preserve-3d; pointer-events: none; } /* a turned page never takes a tap meant for the words */
+.cl-leaf > .cl-sheet, .cl-leaf > .cl-shade, .cl-leaf__back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.cl-leaf__back { position: absolute; inset: 0; background: var(--paper); transform: rotateX(180deg); }
+.cl-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(34 27 29 / .05), rgb(34 27 29 / .55)); opacity: 0; pointer-events: none; }
+.cl-sheet { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; padding: calc(var(--w) * .1) calc(var(--w) * .055) calc(var(--w) * .045); }
+.cl-paper { position: absolute; inset: 0; z-index: -1; background: var(--paper); box-shadow: inset 0 0 0 1px rgb(34 27 29 / .05); }
+/* the pages under the top one, and the calendar's shadow on the wall */
+.cl-base .cl-paper { box-shadow: 0 2px 0 color-mix(in srgb, var(--p-ink) 7%, var(--paper)), 0 4px 0 color-mix(in srgb, var(--p-ink) 12%, var(--paper)), 0 46px 64px -34px rgb(34 27 29 / .55); }
+.cl-sheet__art { position: relative; isolation: isolate; aspect-ratio: 4 / 5; }
+.cl-sheet__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; box-shadow: 0 0 0 1px rgb(34 27 29 / .08); }
+.cl-sheet__foot { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--w) * .016); padding-top: calc(var(--w) * .028); }
+.cl-sheet__m { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding-bottom: calc(var(--w) * .012); border-bottom: 1px solid color-mix(in srgb, var(--p-gold) 70%, transparent); }
+.cl-sheet__m b { font-family: var(--font-serif); font-weight: 400; font-size: calc(var(--w) * .064); line-height: 1; }
+.cl-sheet__m span { font-size: calc(var(--w) * .026); font-weight: 600; letter-spacing: .2em; color: var(--p-burgundy); }
+.cl-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; font-size: calc(var(--w) * .03); line-height: 1.45; text-align: center; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--p-ink) 82%, var(--paper)); }
+.cl-days .is-head { font-size: calc(var(--w) * .022); font-weight: 700; letter-spacing: .08em; color: var(--p-burgundy); }
+/* the cover: the title on the paper, her painting below it, fading up into the paper */
+.cl-sheet--cover { padding: 0; }
+.cl-sheet--cover > img { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; width: 100%; height: 76%; object-fit: cover; object-position: 50% 35%; -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); }
+.cl-cover { display: grid; justify-items: center; margin: 0; padding-top: calc(var(--w) * .12); text-align: center; color: color-mix(in srgb, var(--p-gold) 62%, var(--p-ink)); }
+.cl-cover small { font-size: calc(var(--w) * .026); font-weight: 600; letter-spacing: .4em; text-transform: uppercase; }
+.cl-cover span { margin-top: calc(var(--w) * .02); font-family: var(--font-serif); font-size: calc(var(--w) * .062); letter-spacing: .18em; text-transform: uppercase; line-height: 1; }
+.cl-cover b { font-family: var(--font-serif); font-weight: 400; font-size: calc(var(--w) * .2); line-height: .95; }
+/* the spiral and the hook it hangs from, always above the turning pages */
+.cl-spiral { position: absolute; z-index: 40; left: 6%; right: 6%; top: calc(var(--w) * -.03); height: calc(var(--w) * .075); display: flex; justify-content: space-between; pointer-events: none; }
+.cl-spiral i { width: calc(var(--w) * .016); height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--p-ink), color-mix(in srgb, var(--p-ink) 55%, var(--p-cream)) 45%, var(--p-ink)); box-shadow: 0 1px 2px rgb(34 27 29 / .35); }
+.cl-spiral::after { content: ""; position: absolute; left: 50%; top: calc(var(--w) * -.05); width: calc(var(--w) * .1); height: calc(var(--w) * .07); translate: -50% 0; border: calc(var(--w) * .008) solid var(--p-ink); border-bottom: 0; border-radius: 50% 50% 0 0; }
+/* December's print, once it leaves the calendar: a mat and a gold frame (hidden until the scene's last beat) */
+.cl-frame { position: absolute; inset: calc(var(--w) * -.085); z-index: -1; opacity: 0; border: calc(var(--w) * .026) solid var(--p-gold); background: var(--paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-gold) 60%, var(--p-ink)), inset 0 0 0 1px color-mix(in srgb, var(--p-gold) 55%, var(--p-ink)), inset 0 calc(var(--w) * .01) calc(var(--w) * .02) rgb(34 27 29 / .12), 0 50px 70px -30px rgb(34 27 29 / .55); }
+
+/* ── the opening ── */
+.cl-scene { position: relative; color: var(--color-ink); }
+.cl-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 90px); max-width: 1320px; min-height: max(700px, 100svh); margin: 0 auto; padding: calc(74px + clamp(24px, 5vh, 56px)) clamp(20px, 5vw, 64px) clamp(24px, 5vh, 56px); }
+.cl-title { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(72px, 8.4vw, 148px); line-height: .88; letter-spacing: -.03em; }
+.cl-title em { font-style: italic; color: var(--accent); }
+.cl-sub { display: flex; align-items: center; gap: 14px; margin: clamp(16px, 2.6vh, 26px) 0 0; font-size: 11px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-ink); }
+.cl-sub::before { content: ""; flex: none; width: 44px; height: 1px; background: var(--deco); }
+.cl-copy .lede { margin: clamp(18px, 3vh, 28px) 0 0; max-width: 42ch; }
+.cl-price { display: flex; align-items: baseline; gap: 12px; margin: clamp(22px, 4vh, 36px) 0 18px; font-family: var(--font-serif); font-size: clamp(44px, 3.8vw, 60px); line-height: 1; }
+.cl-price small { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--color-pencil); }
+.cl-art { display: grid; justify-items: center; gap: clamp(18px, 3vh, 30px); }
+.cl-scene .cl-cal { --w: max(200px, min(30vw, calc((100svh - 74px - 190px) / 1.66), 440px)); } /* fits the pinned screen, never a speck on a short one */
+/* under the calendar: the month showing, then remove · frame · keep (film only: still, the year is listed below) */
+.cl-beats { display: none; position: relative; width: min(100%, 420px); min-height: 4.6em; text-align: center; }
+.cl-now, .cl-keep { display: grid; gap: 6px; margin: 0; transition: opacity .5s var(--ease), translate .6s var(--ease); }
+.cl-now__m, .cl-hint { font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-ink); }
+.cl-now__t, .cl-keep b { font-family: var(--font-serif); font-weight: 400; font-size: clamp(24px, 2vw, 32px); line-height: 1.05; }
+.cl-keep { position: absolute; inset: 0 0 auto; opacity: 0; translate: 0 12px; }
+.cl-keep span { font-size: 14px; line-height: 1.55; color: var(--color-graphite); }
+.cl-hint { margin-top: 4px; color: var(--color-pencil); transition: opacity .5s var(--ease); }
+.cl-scene.is-film { height: 620vh; } /* the stage's screen, then about 40vh of scroll for each page and the frame */
+.cl-scene.is-film .cl-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 600px; }
+.cl-scene.is-film .cl-beats { display: block; }
+.cl-scene.is-film .cl-leaf { will-change: transform; } /* not opacity: that flattens the page and hides its paper back */
+.cl-scene:not([data-m="0"]) .cl-hint { opacity: 0; }
+.cl-scene[data-beat="keep"] .cl-now { opacity: 0; translate: 0 -12px; }
+.cl-scene[data-beat="keep"] .cl-keep { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .cl-copy > * { animation: c-rise 1.2s var(--ease) both; }
+  .cl-copy > :nth-child(2) { animation-delay: .08s; }
+  .cl-copy > :nth-child(3) { animation-delay: .16s; }
+  .cl-copy > :nth-child(n + 4) { animation-delay: .24s; }
+  .cl-scene .cl-cal { transform-origin: 50% -6%; animation: cl-hang 1.8s .15s var(--ease) both; }
+}
+/* it is hung on its hook: drops in, swings once, settles */
+@keyframes cl-hang { from { opacity: 0; transform: translateY(-36px) rotate(-3deg); } 55% { opacity: 1; transform: translateY(0) rotate(1deg); } 80% { transform: rotate(-.35deg); } to { transform: none; } }
+
+/* ── her note (burgundy) ── */
+.cl-note__in { display: grid; gap: 18px; max-width: 660px; margin: 0 auto; text-align: center; }
+.cl-note__in > p:not(.c-kicker):not(.cl-note__sign) { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(21px, 1.8vw, 27px); line-height: 1.42; }
+.cl-note__sign { display: grid; justify-items: center; gap: 4px; margin: 14px 0 0; }
+.cl-note__sign span { font-size: 14px; color: var(--color-graphite); }
+.cl-note__sign em { font-family: var(--font-serif); font-size: clamp(38px, 3.4vw, 52px); line-height: 1.05; color: var(--gold-ink); }
+.cl-note__sign small { font-size: 11px; font-weight: 600; letter-spacing: .4em; text-transform: uppercase; }
+
+/* ── the year at a glance, and the way to buy (cream) ── */
+.cl-year__head { max-width: 1320px; margin: 0 auto; text-align: center; }
+.cl-year__head .c-h2 { margin-top: 12px; }
+.cl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); max-width: 1320px; margin: clamp(36px, 6vh, 64px) auto 0; padding: 0; list-style: none; }
+.cl-grid :is(a, div) { display: grid; gap: 10px; color: inherit; text-decoration: none; }
+.cl-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--hair), 0 26px 40px -30px rgb(34 27 29 / .55); transition: translate .6s var(--ease); }
+.cl-grid a:hover img { translate: 0 -6px; }
+.cl-grid span { display: grid; gap: 2px; font-family: var(--font-serif); font-size: clamp(17px, 1.3vw, 20px); line-height: 1.15; }
+.cl-grid small { font-family: var(--font-sans); font-size: 10px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-ink); }
+.cl-feats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; max-width: 1320px; margin: clamp(40px, 7vh, 72px) auto 0; padding: 22px 0 0; border-top: 1px solid var(--hair); list-style: none; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+.cl-feats li::before { content: "✦"; margin-right: 12px; font-size: 9px; color: var(--deco); vertical-align: .2em; }
+.cl-buy { display: grid; justify-items: center; gap: 8px; margin-top: clamp(40px, 7vh, 72px); text-align: center; }
+.cl-buy__line { margin: 0; font-family: var(--font-serif); font-size: clamp(26px, 2.4vw, 38px); line-height: 1.15; }
+.cl-buy__line em { display: block; font-style: italic; color: var(--accent); }
+.cl-buy__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 26px; }
+.cl-buy__row .cl-price { margin: 18px 0; }
+
+/* ── on the homepage and in the shop: the calendar on its cover ── */
+.cl-teaser__in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(40px, 6.5vw, 120px); max-width: 1320px; margin: 0 auto; }
+.cl-teaser__media, .cl-shop__media { display: grid; justify-items: center; padding-top: 30px; }
+.cl-teaser .cl-cal, .cl-shop .cl-cal { --w: min(30vw, 380px); rotate: -2deg; }
+.cl-teaser .lede { margin: 24px 0 32px; }
+
+@media (max-width: 899px) {
+  .cl-stage { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 26px; padding-top: calc(66px + 28px); }
+  .cl-title { font-size: clamp(60px, 17vw, 96px); }
+  .cl-scene .cl-cal { --w: min(64vw, 380px); }
+  /* the film: only what fits above the calendar (the lede is the note and the list below); the calendar takes the height
+     left under the words, less its caption (130px: the gap and the three-line keep note) */
+  .cl-scene.is-film .cl-stage { grid-template-rows: auto minmax(0, 1fr); gap: 18px; padding-bottom: 12px; }
+  .cl-scene.is-film .cl-art { container-type: size; align-self: stretch; align-content: center; }
+  .cl-scene.is-film .cl-cal { --w: min(64vw, calc((100cqh - 130px) / 1.66), 380px); }
+  .cl-scene.is-film :is(.cl-copy .lede, .cl-sub) { display: none; }
+  .cl-scene.is-film .cl-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+  .cl-scene.is-film .cl-copy > :is(.c-kicker, .cl-title) { flex-basis: 100%; }
+  .cl-scene.is-film .cl-price { margin: 10px 0; font-size: 40px; }
+  .cl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cl-teaser__in { grid-template-columns: minmax(0, 1fr); }
+  .cl-teaser .cl-cal { --w: min(66vw, 340px); }
+}
+@media (max-width: 699px) { .cl-shop .cl-cal { --w: min(66vw, 340px); } } /* the shop block (.sx-manga__in) stays two columns down to 700px */
+@media (max-width: 559px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

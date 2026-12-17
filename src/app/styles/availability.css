@@ -1,0 +1,30 @@
+/* ══════════════════════════════════════════════════════════════
+   LIVE PAINTING AVAILABILITY (Availability.tsx · prefix av-)
+   cream: the head, then the inquiry's calendar, larger, beside the
+   chosen day written in ink and the way on to the form → black footer.
+   ══════════════════════════════════════════════════════════════ */
+
+.av { padding: clamp(36px, 7vh, 80px) var(--gutter) clamp(90px, 13vh, 160px); }
+.av__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: end; gap: 24px 60px; max-width: 1320px; margin: 0 auto clamp(40px, 7vh, 80px); padding-bottom: clamp(28px, 5vh, 48px); border-bottom: 1px solid var(--hair); }
+.av__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(56px, 7.4vw, 124px); line-height: .92; letter-spacing: -.025em; margin: 0; }
+.av__title em { font-style: italic; color: var(--accent); padding-right: .06em; }
+.av__head .lede { margin: 0; text-wrap: pretty; }
+
+.av__body { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: start; gap: 44px clamp(40px, 7vw, 120px); max-width: 1320px; margin: 0 auto; }
+.av .fm-cal { min-height: 0; padding: clamp(16px, 2vw, 26px) clamp(10px, 2vw, 24px) clamp(12px, 1.6vw, 18px); border-radius: var(--radius-lg); }
+.av .fm-cal__month { font-size: clamp(28px, 2.4vw, 36px); }
+.av .fm-cal td { padding: 4px 0; }
+.av .fm-day span { width: min(58px, 100%); font-size: clamp(19px, 1.7vw, 24px); }
+
+.av__side { padding-top: clamp(8px, 3vh, 34px); }
+.av__day { margin: 6px 0 26px; font-family: var(--font-serif); font-size: clamp(40px, 4.4vw, 68px); line-height: 1; letter-spacing: -.015em; white-space: pre-line; color: var(--color-ink); } /* the weekday on its own line */
+.av__day i { color: var(--color-pencil); }
+.av__open { margin: 0 0 26px; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--color-graphite); }
+.av__open::before { content: "✦"; margin-right: 10px; color: var(--deco); }
+.av__hint { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-graphite); }
+.av .fm-mail { max-width: 440px; margin-top: clamp(40px, 7vh, 64px); }
+
+@media (max-width: 899px) {
+  .av__head, .av__body { grid-template-columns: minmax(0, 1fr); }
+  .av__side { padding-top: 0; }
+}
