@@ -28,11 +28,11 @@ export default function Reels() {
     <section ref={ref} id="reels" className="lp-reels section" data-mood="cream" aria-labelledby="lp-reels-title">
       <div className="lp-reels__head">
         <FadeIn stagger={0.1} y={30}>
-          <p className="c-kicker">From her Instagram</p>
+          <p className="c-kicker">On the day</p>
           <h2 id="lp-reels-title" className="c-h2">Watch her <em>paint.</em></h2>
         </FadeIn>
         <FadeIn y={30} delay={0.15}>
-          <p className="lede">Guests gather round the easel while the painting comes to life. These previews are silent; open a reel on Instagram to watch it with sound.</p>
+          <p className="lede">Guests gather round the easel while the painting comes to life. These previews are silent; where there&apos;s a link, open the reel on Instagram to watch with sound.</p>
           <div className="lp-reels__actions">
             <a className="c-link" href="https://www.instagram.com/jyxdi/" target="_blank" rel="noopener">More reels on @jyxdi ↗</a>
             <button type="button" className="lp-pause" onClick={toggle}>{paused ? "Play the films" : "Pause the films"}</button>

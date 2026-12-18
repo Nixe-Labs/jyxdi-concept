@@ -5,10 +5,11 @@ import ReelCard from "@/components/lux/ReelCard";
 import FadeIn from "./FadeIn";
 import type { Reel } from "@/lib/reels";
 
-// the reveal at three weddings, 4:5 loops cut from her reels (ig); two keep their burned-in words, what was said at the sight of it
+// the reveal at three weddings, 4:5 loops: two cut from her HD originals, with no words on them (the first not linked to a
+// reel until she names it); one from her reel (ig), which keeps its burned-in words, what was said at the sight of it
 const REVEALS: Reel[] = [
-  { key: "react-hindu", ig: "DfFbE6sTP1M", label: "A Hindu wedding: “That looks like me.”", kind: "live" },
-  { key: "react-tamil", ig: "DfPtxxYzqnC", label: "A Tamil wedding: the reveal", kind: "live" },
+  { key: "react-first-look", ig: "", label: "On the stage: the couple sees it", kind: "live" },
+  { key: "react-tamil", ig: "DfPtxxYzqnC", label: "A Hindu wedding: the reveal", kind: "live" },
   { key: "react-toronto", ig: "DfZ-Rc4v1r9", label: "Outdoors in Toronto: “That is insane.”", kind: "live" },
 ];
 
@@ -38,7 +39,7 @@ export default function Reactions() {
           <h2 id="rx-title" className="c-h2">The moment they <em>see it.</em></h2>
         </FadeIn>
         <FadeIn y={30} delay={0.15}>
-          <p className="lede">Real couples, seeing their painting for the first time. These previews are silent; open one on Instagram to watch it with sound.</p>
+          <p className="lede">Real couples, seeing their painting for the first time. These previews are silent; where there&apos;s a link, open it on Instagram to watch with sound.</p>
           <button type="button" className="rx__pause" onClick={toggle}>{paused ? "Play the films" : "Pause the films"}</button>
         </FadeIn>
       </div>

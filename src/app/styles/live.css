@@ -78,8 +78,8 @@
 }
 
 /* ── reels, in black: two more weddings, big and unframed ── */
-.lp-reels__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 24px clamp(30px, 6vw, 100px); max-width: 1320px; margin: 0 auto clamp(40px, 6vh, 64px); }
-.lp-reels__head .lede { margin: 0; }
+.lp-reels__head, .lp-keep__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 24px clamp(30px, 6vw, 100px); max-width: 1320px; margin: 0 auto clamp(40px, 6vh, 64px); }
+.lp-reels__head .lede, .lp-keep__head .lede { margin: 0; }
 .lp-reels__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 18px; }
 .lp-pause { min-height: 44px; padding: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-graphite); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 6px; }
 .lp-pause:hover { color: var(--gold-ink); }
@@ -90,8 +90,16 @@
 .lp-reels .lx-reel figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-top: 18px; font-family: var(--font-serif); font-size: 22px; line-height: 1.2; color: var(--color-ink); }
 .lp-reels .lx-reel figcaption br { display: none; }
 .lp-reels .lx-reel figcaption a { margin-top: 0; font-family: var(--font-sans); font-size: 11px; font-weight: 600; line-height: 2.4; }
+/* ── yours to keep: two finished paintings from her weddings, then her ceremony + reception package, before the inquiry ── */
+.lp-keep__head { max-width: 1000px; }
+.lp-keep__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); max-width: 1000px; margin: 0 auto; padding: 0; list-style: none; }
+.lp-keep__row figure { margin: 0; }
+.lp-keep__row img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 60px 90px -60px rgb(34 27 29 / .65); }
+.lp-keep__row figcaption { margin-top: 16px; font-family: var(--font-serif); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.2; color: var(--color-ink); }
+.lp-keep__deal { max-width: 640px; margin: clamp(48px, 8vh, 80px) auto 0; padding: clamp(26px, 3vw, 40px); border: 1px solid var(--hair); border-radius: var(--radius-lg); text-align: center; }
+.lp-keep__deal p:not(.c-kicker) { max-width: 40ch; margin: 14px auto 20px; font-family: var(--font-serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; color: var(--color-ink); }
 @media (max-width: 899px) {
-  .lp-reels__head { grid-template-columns: 1fr; }
+  .lp-reels__head, .lp-keep__head { grid-template-columns: 1fr; }
   /* phones: swipe from one to the other */
   .lp-reels__row { display: flex; gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
   .lp-reels__row::-webkit-scrollbar { display: none; }

@@ -8,6 +8,9 @@
 .uvr__copy { grid-area: copy; align-self: end; max-width: 500px; }
 .uvr__copy .lede { margin: 22px 0 0; color: color-mix(in srgb, var(--p-cream) 84%, transparent); }
 .uvr__hint { margin: 16px 0 0; font-size: 12px; letter-spacing: .06em; color: color-mix(in srgb, var(--p-cream) 60%, transparent); }
+.uvr__film { display: flex; align-items: flex-end; gap: 18px; margin: 30px 0 0; } /* the homepage only: her film of a real canvas through the switch, small beside the words */
+.uvr__film video { flex: none; display: block; width: 150px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--p-ink); }
+.uvr__film figcaption { max-width: 24ch; font-size: 12px; line-height: 1.55; letter-spacing: .06em; color: color-mix(in srgb, var(--p-cream) 60%, transparent); }
 .uvr__cta { grid-area: cta; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
 .uvr__cta .btn { white-space: normal; line-height: 1.3; padding-block: 12px; } /* the long format name wraps rather than spill out of its column */
 .uvr__stage { grid-area: stage; position: relative; display: grid; justify-items: center; gap: 30px; padding-top: 52px; }

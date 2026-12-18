@@ -19,11 +19,17 @@ const MADE = ["Custom digital artwork", "Original acrylic paintings", "Original 
 
 const STEPS = [
   { title: "Send a brief", text: "Tell Jyxdi the idea, the size you have in mind and when you need it. A rough sketch or a reference link helps.", img: "loc-noir-2", alt: "Jyxdi holding up a large graphite drawing", pos: "50% 78%", tpos: "50% 48%" },
-  { title: "Shape it together", text: "Work through composition, palette and scale together until it feels right.", img: "loc-kalabhairava", alt: "Jyxdi with Kalabhairava and her palette", pos: "50% 40%", tpos: "50% 12%" },
+  { title: "Shape it together", text: "Work through composition, palette and scale together until it feels right.", img: "loc-easel", alt: "Jyxdi at her easel, palette in hand, painting a canvas", pos: "50% 22%", tpos: "50% 15%" },
   { title: "It’s painted, once", text: "Your piece is made for you, hand-signed, and arrives with a certificate of authenticity.", img: "loc-sofa", alt: "Jyxdi seated beside Arthanareeswarar", pos: "50% 42%" },
 ];
+// one of her murals, photographed with the room lights on and again under a blacklight (not the same framing, so side by
+// side, not a slider)
+const MURAL = [
+  { img: "loc-mural-day", cap: "Lights on", alt: "Wall mural of a woman in a red saree and round sunglasses riding a green scooter, brass pots flying behind her, a woman posing in front of it" },
+  { img: "loc-mural-uv", cap: "Under a blacklight", alt: "The same mural under a blacklight, its saree, rays and pots glowing neon, a woman in front of it holding a blacklight lamp" },
+];
 
-/* calm colour: cream (hero, steps, prices) → burgundy (the brief) → black footer */
+/* calm colour: cream (hero, steps) → black (a mural, lights on and under a blacklight) → cream (prices) → burgundy (the brief) → black footer */
 export default function CommissionsPage() {
   return (
     <>
@@ -79,6 +85,24 @@ export default function CommissionsPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="section cm-murals" data-mood="black" aria-labelledby="cm-murals-title">
+          <FadeIn className="cm-murals__head" stagger={0.1} y={24}>
+            <div>
+              <p className="c-kicker">Murals &amp; installations</p>
+              <h2 id="cm-murals-title" className="c-h2">One wall, <em>two lights.</em></h2>
+            </div>
+            <p className="lede">A mural by Jyxdi, photographed with the room lights on and again under a blacklight, where its fluorescent paint lights up. Murals are quoted per project. <a href="#brief" className="c-link">Start your brief ↓</a></p>
+          </FadeIn>
+          <FadeIn className="cm-murals__pair" stagger={0.12} y={40}>
+            {MURAL.map((m) => (
+              <figure key={m.img}>
+                <img src={photo(m.img, 1400)} srcSet={srcSet(m.img)} sizes="(max-width: 899px) 46vw, 600px" width={1400} height={1750} alt={m.alt} loading="lazy" decoding="async" />
+                <figcaption>{m.cap}</figcaption>
+              </figure>
+            ))}
+          </FadeIn>
         </section>
 
         <section className="section cm-scale" data-mood="cream" aria-labelledby="cm-scale-title">

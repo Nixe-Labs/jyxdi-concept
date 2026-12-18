@@ -53,6 +53,7 @@ export default function FaqPage() {
                     <div className="fq-uv">
                       <figure><img src={`${BASE}/img/k-classic-700.webp`} width={700} height={876} alt="Karrupusaamy in daylight" loading="lazy" decoding="async" /><figcaption>In daylight</figcaption></figure>
                       <figure><img src={`${BASE}/img/k-uv-700.webp`} width={700} height={876} alt="Karrupusaamy under a blacklight, its fluorescent pigment glowing" loading="lazy" decoding="async" /><figcaption>Under a blacklight</figcaption></figure>
+                      <figure><video src={`${BASE}/video/uv-twin-flame.mp4`} poster={`${BASE}/video/uv-twin-flame-sm.jpg`} width={720} height={900} controls muted playsInline preload="none" aria-label="Twin Flame 2.0, a painting by Jyxdi, filmed with the room lights on, then under a blacklight, where it glows, then with the lights back on" /><figcaption>On film: Twin Flame&nbsp;2.0</figcaption></figure>
                     </div>
                   </Q>
                   <Q q="What sizes are there, and what do they cost?" open>

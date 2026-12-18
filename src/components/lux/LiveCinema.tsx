@@ -9,12 +9,12 @@ import { BASE } from "@/lib/base";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// left, middle (seen first, through the wide window, and the only one on phones: a highlight cut from her reels of four
-// weddings), right. Each file is cut from her reels where their burned-in Instagram text never shows: the top 60% of the
-// frame, or a stretch with no text at all.
+// left, middle (seen first, through the wide window, and the only one on phones: two weddings, from a blank canvas to the
+// finished portrait), right. The middle and right are cut from her HD originals, clear of any words; the left from her reel,
+// where its burned-in Instagram text never shows (the top 60% of the frame).
 const FILMS = [
   { key: "live-west-indian", file: "lc-west-indian", label: "A West Indian wedding", alt: "Jyxdi painting live at a West Indian wedding" },
-  { key: "highlights", file: "lc-highlight", label: "Highlights from her weddings", alt: "Jyxdi painting live at four weddings, from the first brushstrokes to the finished painting", lead: true, href: "https://www.instagram.com/jyxdi/reels/" },
+  { key: "highlights", file: "lc-highlight", label: "Highlights from her weddings", alt: "Jyxdi painting live at two weddings, from a blank canvas to the finished portrait", lead: true, href: "https://www.instagram.com/jyxdi/reels/" },
   { key: "live-hindu-couple", file: "lc-hindu-couple", label: "A Hindu wedding", alt: "Jyxdi painting live at a Hindu wedding" },
 ];
 

@@ -10,11 +10,11 @@ import { BASE } from "@/lib/base";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// left, middle (seen first, inside the opened invitation: the couple, every frame), right. Each file is cut from
-// her reel (key) where its burned-in Instagram text never shows.
+// left, middle (seen first, inside the opened invitation: the couple, every frame), right. The left and middle are cut
+// from her HD originals of the weddings in her reels (key); the right from her reel, where its burned-in text never shows.
 const FILMS = [
   { key: "live-hindu-couple", file: "lc-hindu-couple", label: "A Hindu wedding", alt: "Jyxdi painting live at a Hindu wedding" },
-  { key: "live-guest-reactions", file: "lc-painting-given", label: "The couple and their painting", alt: "Jyxdi handing a couple their painting", lead: true },
+  { key: "live-guest-reactions", file: "lc-painting-given", label: "The couple and their painting", alt: "Jyxdi presenting a couple with their painting", lead: true },
   { key: "live-west-indian", file: "lc-west-indian", label: "A West Indian wedding", alt: "Jyxdi painting live at a West Indian wedding" },
 ];
 const NOTE = "An original painting of your day, made in front of your guests."; // as on the opening's card, so one becomes the other

@@ -17,7 +17,7 @@ const SHOTS: [string, string, string, boolean?][] = [
   ["loc-thadam-glow", "தடம், under neon", "Close view of the Thadam canvas in neon light"],
   ["loc-kali-shore", "Kali vs the tide", "Jyxdi with her Kali painting on a rocky shoreline", true],
   ["loc-blossoms", "Radha Krishna in bloom", "The Radha Krishna painting under cherry blossoms"],
-  ["loc-kalabhairava", "Palette still wet", "Jyxdi with Kalabhairava and her palette"],
+  ["loc-mural-day", "The scooter mural", "Her scooter mural: a woman in a red saree and round sunglasses riding a green scooter, with a woman posing in front of it"],
   ["loc-hanuman", "With Hanuman", "Jyxdi seated beside her Hanuman painting"],
   ["loc-durgai-blossom", "Durgai, among the blossoms", "The Durgai painting among white blossoms, with her palette", true],
 ];

@@ -27,7 +27,7 @@ const ROLES: [string, string, [string, string]?][] = [
 const COLLABS = ["Michael B. Jordan", "COACH", "XO", "OVO40"];
 const sofa = (w: number) => `${BASE}/img/loc-sofa-${w}.webp`;
 
-/* the page moves through the palette: black (the gates) → burgundy (her story) → cream (her camera roll) → black (her reels) → cream (every painting) → black footer */
+/* the page moves through the palette: black (the gates) → burgundy (her story) → cream (her camera roll) → black (her film) → cream (her reels, every painting) → black footer */
 export default function ArtistPage() {
   return (
     <>
@@ -68,6 +68,17 @@ export default function ArtistPage() {
         </section>
 
         <Polaroids />
+
+        <section className="ab-film section" data-mood="black" aria-labelledby="ab-film-title">
+          <FadeIn className="ab-film__head" stagger={0.1} y={30}>
+            <p className="c-kicker">On film</p>
+            <h2 id="ab-film-title" className="c-h2">Among the <em>arches.</em></h2>
+          </FadeIn>
+          <FadeIn className="ab-film__frame" y={40}>
+            <video src={`${BASE}/video/film-arches.mp4`} poster={`${BASE}/video/film-arches.jpg`} width={1920} height={1080} controls muted playsInline preload="none" aria-label="A short film of Jyxdi in a cream saree, with a paper parasol, among sandstone arches and domes" />
+          </FadeIn>
+        </section>
+
         <Films />
 
         <section className="ab-log section" data-mood="cream" aria-labelledby="ab-log-title">

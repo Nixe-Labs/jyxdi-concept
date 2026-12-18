@@ -68,8 +68,8 @@
 }
 
 /* ── how it works: three cards that stack as you scroll (sticky, no script) ── */
-.cm-steps__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: end; gap: 22px 60px; max-width: 1240px; margin: 0 auto clamp(40px, 7vh, 80px); }
-.cm-steps__head .lede { margin: 0; }
+.cm-steps__head, .cm-murals__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: end; gap: 22px 60px; max-width: 1240px; margin: 0 auto clamp(40px, 7vh, 80px); }
+.cm-steps__head .lede, .cm-murals__head .lede { margin: 0; }
 .cm-deck { --dwell: 10vh; display: flow-root; max-width: 1240px; margin: 0 auto; padding: 0; list-style: none; }
 /* a sticky card is held inside its list by its margin box: every card keeps the same margin, so the deck forms fully,
    and this spacer lets the finished stack rest a moment before it leaves together */
@@ -83,7 +83,7 @@
 .cm-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
 @media (min-width: 600px) and (max-width: 899px) { .cm-card__media img { object-position: var(--pos-t); } } /* a wide, short crop on tablets: keep her face in it */
 @media (max-width: 899px) {
-  .cm-steps__head { grid-template-columns: minmax(0, 1fr); }
+  .cm-steps__head, .cm-murals__head { grid-template-columns: minmax(0, 1fr); }
   .cm-card { --top: calc(var(--nav-h) + 12px + var(--i) * 64px); /* each covered card keeps its number and title in view, like a tab */ grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; margin-bottom: 26vh; }
   .cm-deck { --dwell: 18vh; } /* the finished stack rests: three tabs, one open card */
   .cm-card__media { height: min(38svh, 320px); } /* below the words: the next card covers this one from the bottom up */
@@ -91,6 +91,12 @@
   .cm-card__n { font-size: 76px; }
   .cm-card h3 { font-size: 32px; margin-bottom: 10px; }
 }
+
+/* ── murals: one of her walls with the lights on and under a blacklight, side by side, on black ── */
+.cm-murals__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); max-width: 1240px; margin: 0 auto; }
+.cm-murals__pair figure { margin: 0; }
+.cm-murals__pair img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); }
+.cm-murals__pair figcaption { margin-top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
 
 /* ── a guide to pricing (Akka): commissions apart from the reproductions in the shop, each with its own starting price ── */
 .cm-scale { display: grid; align-content: center; min-height: 86vh; }

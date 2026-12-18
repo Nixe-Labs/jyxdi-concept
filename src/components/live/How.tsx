@@ -14,9 +14,9 @@ const STEPS: [string, string][] = [
   ["She paints live", "On the day, Jyxdi paints at your event in front of your guests, while the celebration carries on around her."],
   ["Keep the original", "The finished painting is yours: an original of your day, by Jyxdi."],
 ];
-const photo = (w: number) => `${BASE}/img/loc-live-paint-${w}.webp`;
+const photo = (w: number) => `${BASE}/img/loc-wedding-live-${w}.webp`;
 
-/** How it works, on burgundy, beside the photo of her painting the Thadam canvas on stage: the photo stays
+/** How it works, on burgundy, beside the photo of her painting a family portrait at an outdoor wedding: the photo stays
     while the steps go by, and a gold line runs down them, lighting each step as it arrives. */
 export default function How() {
   const ref = useRef<HTMLElement>(null);
@@ -36,9 +36,9 @@ export default function How() {
       <div className="lp-how__grid">
         <figure className="lp-how__media">
           <div className="lp-how__photo">
-            <img src={photo(1400)} srcSet={`${photo(800)} 800w, ${photo(1400)} 1400w`} sizes="(max-width: 899px) 100vw, 46vw" width={1400} height={1750} alt="Jyxdi in red sequins, painting a canvas on stage, with the painting shown on a giant screen behind her" loading="lazy" decoding="async" />
+            <img src={photo(1400)} srcSet={`${photo(800)} 800w, ${photo(1400)} 1400w`} sizes="(max-width: 899px) 100vw, 46vw" width={1400} height={1750} alt="Jyxdi in a pink lehenga adding a brushstroke to a family portrait on her easel, outdoors at a wedding" loading="lazy" decoding="async" />
           </div>
-          <figcaption>Jyxdi, painting live on stage</figcaption>
+          <figcaption>Jyxdi, painting live at a wedding</figcaption>
         </figure>
         <div className="lp-how__copy">
           <FadeIn stagger={0.1} y={30}>

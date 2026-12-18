@@ -20,7 +20,7 @@ export default function ReelCard({ reel, className = "", caption = true }: { ree
       <div className="lx-reel__screen">
         <video ref={ref} src={reelSrc(reel)} poster={reelPoster(reel)} muted loop playsInline preload="none" controls={still} aria-label={reel.label} />
       </div>
-      {caption && <figcaption>{reel.label}<br /><a href={reelUrl(reel)} target="_blank" rel="noopener">Watch with sound on Instagram ↗</a></figcaption>}
+      {caption && <figcaption>{reel.label}{reel.ig && <><br /><a href={reelUrl(reel)} target="_blank" rel="noopener">Watch with sound on Instagram ↗</a></>}</figcaption>}
     </figure>
   );
 }

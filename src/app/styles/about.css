@@ -133,6 +133,11 @@
   .ab-shot figcaption i { font-size: 15px; }
 }
 
+/* ── on film: her short film among the arches, wide, played on tap (its cuts are too quick for a quiet loop) ── */
+.ab-film__head { max-width: 1180px; margin: 0 auto clamp(30px, 5vh, 50px); }
+.ab-film__frame { max-width: 1180px; margin: 0 auto; }
+.ab-film__frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: var(--p-ink); box-shadow: 0 60px 90px -50px rgb(34 27 29 / .9); }
+
 /* ── her journey: three reels, the middle one set lower ── */
 .ab-films__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 24px clamp(30px, 6vw, 100px); max-width: 1320px; margin: 0 auto clamp(50px, 8vh, 80px); }
 .ab-films__head .lede { margin: 0; }
